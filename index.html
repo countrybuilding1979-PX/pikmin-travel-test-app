@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>皮克敏家族南台灣＆花東慢遊</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            leaf: '#4F772D',
+            leafDark: '#31572C',
+            sunshine: '#F4A261',
+            pikminRed: '#E63946',
+            pikminYellow: '#FFB703',
+            pikminBlue: '#457B9D',
+            ink: '#2B2D42'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #EFECE6;
+      color: #2B2D42;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-shell {
+      background-color: #FAF8F5;
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    }
+    /* Hide scrollbar for clean tab strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .pulse-ring {
+      animation: pulseRing 1.5s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(230, 57, 70, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Main Mobile-First Centered Container -->
+  <div class="app-shell max-w-md mx-auto relative pb-24 overflow-x-hidden">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-leaf text-white px-4 py-3 rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[11px] tracking-wider opacity-90 font-medium">3天2夜・冬季慢遊・Option C</p>
+          <h1 class="text-lg font-black leading-tight">皮克敏家族南台灣＆花東</h1>
+        </div>
+        <!-- Cheer Button -->
+        <button id="cheerBtn" onclick="triggerPikminCheer()"
+          class="bg-sunshine hover:bg-amber-500 active:scale-95 transition text-white text-xs font-bold px-3 py-2 rounded-2xl shadow flex items-center gap-1.5 shrink-0">
+          <span>🌱</span>
+          <span>累了點我打氣！</span>
+        </button>
+      </div>
+
+      <!-- Mini Pikmin Companions Row -->
+      <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/20 text-[11px]">
+        <div class="flex items-center gap-2">
+          <!-- Red Pikmin SVG Badge -->
+          <span class="flex items-center gap-1 bg-white/15 px-2 py-0.5 rounded-full">
+            <svg class="w-4 h-4" viewBox="0 0 32 32">
+              <path d="M16 9 C16 4, 21 2, 23 5 C20 7, 17 7, 16 9" fill="#90BE6D"/>
+              <line x1="16" y1="12" x2="16" y2="7" stroke="#2D6A4F" stroke-width="2"/>
+              <ellipse cx="16" cy="20" rx="8" ry="9" fill="#E63946"/>
+              <polygon points="16,20 26,23 16,25" fill="#C1121F"/>
+              <circle cx="13" cy="17" r="2" fill="white"/><circle cx="13" cy="17" r="1" fill="#111"/>
+              <circle cx="19" cy="17" r="2" fill="white"/><circle cx="19" cy="17" r="1" fill="#111"/>
+            </svg>
+            紅皮克敏
+          </span>
+          <!-- Yellow Pikmin SVG Badge -->
+          <span class="flex items-center gap-1 bg-white/15 px-2 py-0.5 rounded-full">
+            <svg class="w-4 h-4" viewBox="0 0 32 32">
+              <path d="M16 9 C16 4, 21 2, 23 5 C20 7, 17 7, 16 9" fill="#90BE6D"/>
+              <line x1="16" y1="12" x2="16" y2="7" stroke="#2D6A4F" stroke-width="2"/>
+              <ellipse cx="8" cy="18" rx="3" ry="5" fill="#FFB703" transform="rotate(-25 8 18)"/>
+              <ellipse cx="24" cy="18" rx="3" ry="5" fill="#FFB703" transform="rotate(25 24 18)"/>
+              <ellipse cx="16" cy="20" rx="8" ry="9" fill="#FFB703"/>
+              <circle cx="13" cy="17" r="2" fill="white"/><circle cx="13" cy="17" r="1" fill="#111"/>
+              <circle cx="19" cy="17" r="2" fill="white"/><circle cx="19" cy="17" r="1" fill="#111"/>
+            </svg>
+            黃皮克敏
+          </span>
+          <!-- Blue Pikmin SVG Badge -->
+          <span class="flex items-center gap-1 bg-white/15 px-2 py-0.5 rounded-full">
+            <svg class="w-4 h-4" viewBox="0 0 32 32">
+              <path d="M16 9 C16 4, 21 2, 23 5 C20 7, 17 7, 16 9" fill="#90BE6D"/>
+              <line x1="16" y1="12" x2="16" y2="7" stroke="#2D6A4F" stroke-width="2"/>
+              <ellipse cx="16" cy="20" rx="8" ry="9" fill="#457B9D"/>
+              <path d="M13 24 Q16 27 19 24" stroke="#1D3557" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="13" cy="17" r="2" fill="white"/><circle cx="13" cy="17" r="1" fill="#111"/>
+              <circle cx="19" cy="17" r="2" fill="white"/><circle cx="19" cy="17" r="1" fill="#111"/>
+            </svg>
+            藍皮克敏
+          </span>
+        </div>
+        <span class="opacity-90 font-medium">大麻・麻麻・小Y頭</span>
+      </div>
+    </header>
+
+    <!-- Cheer Toast / Modal -->
+    <div id="cheerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onclick="closeCheerModal()">
+      <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl animate-pop" onclick="event.stopPropagation()">
+        <div id="cheerAvatar" class="w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-cream"></div>
+        <h3 id="cheerName" class="text-lg font-black mb-1"></h3>
+        <p id="cheerText" class="text-sm text-gray-700 leading-relaxed mb-4"></p>
+        <button onclick="closeCheerModal()" class="w-full py-2.5 bg-leaf text-white font-bold rounded-2xl active:scale-95 transition">收到打氣，繼續出發！</button>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Content Area -->
+    <main class="px-4 pt-4 space-y-4">
+
+      <!-- ===================================== -->
+      <!-- TAB 1: 行程 (Itinerary) -->
+      <!-- ===================================== -->
+      <section id="tab-itinerary" class="tab-panel space-y-4">
+        <!-- Day Selector Pills -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="switchDay(1)" id="dayBtn-1" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold bg-leaf text-white shadow shrink-0">Day 1 台南＆墾丁</button>
+          <button onclick="switchDay(2)" id="dayBtn-2" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold bg-white text-gray-600 border border-gray-200 shrink-0">Day 2 阿朗壹古道</button>
+          <button onclick="switchDay(3)" id="dayBtn-3" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold bg-white text-gray-600 border border-gray-200 shrink-0">Day 3 花東縱谷</button>
+        </div>
+
+        <!-- Winter & Option C Banner -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-start gap-2.5 text-xs text-amber-900">
+          <span class="text-lg">🧣</span>
+          <div>
+            <p class="font-bold">冬季＆Option C 輕鬆慢遊提醒</p>
+            <p class="mt-0.5 leading-relaxed">開車為主、少走路、多停靠風景點與特色飲料店；飲食皆以<strong>小Y頭（8歲）好入口、不辣</strong>為優先。傍晚海口港與四重溪落山風強，請備妥防風外套，並留意逆風電耗。</p>
+          </div>
+        </div>
+
+        <!-- Day 1 Container -->
+        <div id="dayContent-1" class="space-y-4"></div>
+
+        <!-- Day 2 Container -->
+        <div id="dayContent-2" class="hidden">
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 text-center space-y-3">
+            <div class="text-4xl">🌊</div>
+            <h3 class="text-base font-black text-leafDark">Day 2｜阿朗壹古道（待補充）</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">這天將安排阿朗壹古道輕鬆體驗段與南迴海岸風景。點下方按鈕可由內建 AI 先產生一份「Option C 少走路版」建議草案！</p>
+            <button onclick="generatePlaceholderDay(2)" class="w-full py-2.5 bg-leaf text-white font-bold rounded-2xl text-sm shadow active:scale-95 transition">✨ 用 AI 產生 Day 2 輕鬆草案</button>
+            <div id="generatedDay2" class="text-left space-y-2 mt-3"></div>
+          </div>
+        </div>
+
+        <!-- Day 3 Container -->
+        <div id="dayContent-3" class="hidden">
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 text-center space-y-3">
+            <div class="text-4xl">🌾</div>
+            <h3 class="text-base font-black text-leafDark">Day 3｜花東縱谷（待補充）</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">從台東沿花東縱谷慢遊北上（鹿野、池上、瑞穗等）。點下方按鈕可由內建 AI 先產生一份「親子好開少走路」草案！</p>
+            <button onclick="generatePlaceholderDay(3)" class="w-full py-2.5 bg-leaf text-white font-bold rounded-2xl text-sm shadow active:scale-95 transition">✨ 用 AI 產生 Day 3 輕鬆草案</button>
+            <div id="generatedDay3" class="text-left space-y-2 mt-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 2: 打包清單 (Smart Packing List) -->
+      <!-- ===================================== -->
+      <section id="tab-packing" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-gray-100">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-black text-leafDark">🎒 冬季＆電動車打包清單</h2>
+            <span id="packingProgressText" class="text-xs font-bold text-leaf">0 / 0 完成</span>
+          </div>
+          <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+            <div id="packingProgressBar" class="bg-leaf h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-end mt-2">
+            <button onclick="resetPackingList()" class="text-[11px] text-gray-500 underline">全部取消勾選</button>
+          </div>
+        </div>
+
+        <div id="packingCategories" class="space-y-3"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 3: 拍照翻譯 (Photo Translate) -->
+      <!-- ===================================== -->
+      <section id="tab-translate" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-3">
+          <h2 class="text-base font-black text-leafDark">📸 拍照翻譯＆家人飲食把關</h2>
+          <p class="text-xs text-gray-600 leading-relaxed">拍攝菜單、告示牌或商品標籤，AI 會翻成繁體中文、每道菜給一句白話說明，並針對<strong>大麻、麻麻、小Y頭（8歲不辣好入口）</strong>標示注意事項。</p>
+
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-2.5 text-[11px] flex items-center gap-2">
+            <span>🔒</span>
+            <span><strong>隱私承諾：</strong>照片僅用於當下分析，系統<strong>不會保存或永久上傳</strong>任何影像。</span>
+          </div>
+
+          <!-- Hidden File Input -->
+          <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)">
+          <button onclick="document.getElementById('photoInput').click()"
+            class="w-full py-3.5 bg-pikminBlue hover:bg-sky-700 text-white font-bold rounded-2xl shadow flex items-center justify-center gap-2 active:scale-95 transition">
+            <span>📷</span>
+            <span>拍照或選擇菜單／標籤圖片</span>
+          </button>
+
+          <!-- Preview (memory only, never saved) -->
+          <div id="photoPreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-gray-200">
+            <img id="photoPreviewImg" class="w-full max-h-56 object-cover" alt="暫時預覽" />
+            <button onclick="clearPhotoPreview()" class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full">清除暫存</button>
+          </div>
+
+          <!-- Quick Demo Button -->
+          <button onclick="runDemoTranslation()" class="w-full py-2 bg-cream border border-gray-300 text-gray-700 font-bold rounded-2xl text-xs">
+            🧪 沒有照片？點此體驗範例菜單翻譯
+          </button>
+
+          <!-- Loading & Result -->
+          <div id="translateLoading" class="hidden text-center py-4 text-sm text-gray-500 font-medium">
+            🔍 AI 小夥伴正在辨識照片內容中...
+          </div>
+          <div id="translateResult" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 4: 語音遊記 & 今日明信片 -->
+      <!-- ===================================== -->
+      <section id="tab-journal" class="tab-panel hidden space-y-4">
+        <!-- Voice Recorder Card -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-3">
+          <h2 class="text-base font-black text-leafDark">🎙️ 用講的記遊記</h2>
+          <p class="text-xs text-gray-600">按下開始錄音說說今天去了哪、吃了什麼，AI 會幫你整理成一頁溫暖遊記，<strong>原本講的話也會完整保留</strong>。</p>
+
+          <div class="flex flex-col items-center py-2">
+            <button id="recordBtn" onclick="toggleSpeechRecognition()"
+              class="w-20 h-20 rounded-full bg-pikminRed text-white font-bold shadow-lg flex flex-col items-center justify-center gap-1 active:scale-95 transition">
+              <span class="text-2xl">🎤</span>
+              <span id="recordBtnLabel" class="text-[10px]">點擊開講</span>
+            </button>
+            <p id="recordStatus" class="text-[11px] text-gray-500 mt-2">支援中文語音輸入（Web Speech API）</p>
+          </div>
+
+          <textarea id="rawSpeechInput" rows="3" placeholder="也可以直接在此輸入或編輯剛剛講的話...（例如：今天去了港濱歷史公園看飛機，小Y頭在池塘看到好多烏龜，下午喝了叮哥，晚上在四重溪看燈光秀超漂亮！）"
+            class="w-full rounded-2xl border border-gray-200 bg-cream p-3 text-xs focus:outline-none focus:ring-2 focus:ring-leaf"></textarea>
+
+          <button onclick="polishJournal()" class="w-full py-2.5 bg-leaf text-white font-bold rounded-2xl text-sm shadow active:scale-95 transition">
+            ✨ 請 AI 整理遊記（預覽確認）
+          </button>
+
+          <!-- Preview Area Before Saving -->
+          <div id="journalPreview" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2 text-xs">
+            <p class="font-bold text-amber-900">📖 預覽確認（確認後才會存檔）</p>
+            <div>
+              <span class="text-[10px] font-bold bg-leaf text-white px-1.5 py-0.5 rounded">AI 整理版</span>
+              <p id="previewPolished" class="mt-1 leading-relaxed text-gray-800 whitespace-pre-line"></p>
+            </div>
+            <div class="pt-2 border-t border-amber-200">
+              <span class="text-[10px] font-bold bg-gray-600 text-white px-1.5 py-0.5 rounded">原話保留</span>
+              <p id="previewOriginal" class="mt-1 text-gray-600 italic"></p>
+            </div>
+            <button onclick="saveJournalEntry()" class="w-full py-2 bg-sunshine text-white font-bold rounded-xl mt-2">💾 確認並儲存今日遊記</button>
+          </div>
+        </div>
+
+        <!-- Postcard Generator Card -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-3">
+          <h2 class="text-base font-black text-leafDark">🖼️ 生成今天的明信片</h2>
+          <p class="text-xs text-gray-600">依今天選定的景點，畫出<strong>紅、黃、藍皮克敏站在景點前</strong>的可愛插畫明信片，一天收集一張！</p>
+          <select id="postcardSceneSelect" class="w-full rounded-xl border border-gray-200 bg-cream px-3 py-2 text-xs font-medium">
+            <option value="anping">Day 1：台南安平古堡＆池塘烏龜</option>
+            <option value="sunset">Day 1：車城落山風藝術季夕陽</option>
+            <option value="sichongxi">Day 1：四重溪溫泉季燈光秀</option>
+            <option value="alangyi">Day 2：阿朗壹古道海岸線</option>
+            <option value="huadong">Day 3：花東縱谷稻浪與山景</option>
+          </select>
+          <button onclick="generatePostcard()" class="w-full py-2.5 bg-pikminYellow text-amber-950 font-black rounded-2xl text-sm shadow active:scale-95 transition">
+            🎨 畫出今日皮克敏明信片
+          </button>
+
+          <div class="flex flex-col items-center space-y-2 pt-2">
+            <canvas id="postcardCanvas" width="600" height="400" class="w-full rounded-2xl border border-gray-200 shadow-sm bg-cream"></canvas>
+            <button onclick="downloadPostcard()" id="downloadPostcardBtn" class="hidden w-full py-2 bg-leafDark text-white font-bold rounded-xl text-xs">
+              ⬇️ 下載明信片 PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Saved Journal History -->
+        <div id="savedJournalsBox" class="space-y-2"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 5: 下一站 (Next Stop) -->
+      <!-- ===================================== -->
+      <section id="tab-nextstop" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 text-center space-y-3">
+          <div class="w-16 h-16 mx-auto rounded-full bg-blue-50 flex items-center justify-center text-3xl">🧭</div>
+          <h2 class="text-base font-black text-leafDark">下一站（單次定位）</h2>
+          <p class="text-xs text-gray-600 leading-relaxed">按下按鈕後才會詢問一次定位權限，僅顯示今天行程裡<strong>最近的下一站與直線距離</strong>。</p>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-2.5 text-[11px] text-gray-600">
+            🛡️ <strong>隱私保證：</strong>不背景導航、不儲存任何位置軌跡。
+          </div>
+
+          <button onclick="findNearestStop()" class="w-full py-3 bg-leaf text-white font-bold rounded-2xl shadow text-sm active:scale-95 transition">
+            📍 尋找距離我最近的下一站
+          </button>
+
+          <div id="nextStopStatus" class="text-xs text-gray-500"></div>
+
+          <div id="nextStopCard" class="hidden bg-cream border border-leaf/30 rounded-2xl p-4 text-left space-y-2 animate-pop">
+            <p class="text-[11px] font-bold text-leaf">距離目前位置最近的行程站點</p>
+            <h3 id="nsName" class="text-lg font-black text-ink"></h3>
+            <p id="nsDistance" class="text-sm font-bold text-pikminBlue"></p>
+            <p id="nsWhy" class="text-xs text-gray-600"></p>
+            <a id="nsMapLink" href="#" target="_blank" rel="noopener"
+              class="mt-2 w-full py-2.5 bg-pikminBlue text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+              <span>🗺️</span><span>用地圖 App 開啟</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 6: 充電建議 (EV Charging Advisor) -->
+      <!-- ===================================== -->
+      <section id="tab-charging" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <h2 class="text-base font-black text-leafDark">LUXGEN n7 充電建議</h2>
+              <p class="text-[11px] text-gray-500">黃皮克敏電力小幫手（以標準版 57.7 kWh 估算）</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-700 block mb-1.5">選擇行程表上的充電站：</label>
+            <select id="chargingStopSelect" onchange="updateChargingAdvice()"
+              class="w-full rounded-2xl border border-gray-200 bg-cream px-3 py-3 text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-pikminYellow">
+              <option value="xihu">1. 彰化溪湖｜阿枝羊肉周邊快充站</option>
+              <option value="anping">2. 台南安平｜免費慢充站 (08:00–13:00，最高12kW)</option>
+              <option value="maya">3. 墾丁｜瑪雅之家（抵達低電量檢查）</option>
+            </select>
+          </div>
+
+          <div id="chargingAdviceBox" class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 7: 設定頁 (Settings & AI Source) -->
+      <!-- ===================================== -->
+      <section id="tab-settings" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-4">
+          <h2 class="text-base font-black text-leafDark">⚙️ 設定與 AI 來源</h2>
+
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-gray-700 block">選擇 AI 來源：</label>
+            <label class="flex items-center gap-3 p-3 rounded-2xl border border-leaf bg-leaf/5 cursor-pointer">
+              <input type="radio" name="aiSource" value="builtin" checked onchange="toggleAiSource(this.value)" class="accent-leaf w-4 h-4">
+              <div>
+                <p class="text-sm font-bold text-ink">內建 AI（預設）</p>
+                <p class="text-[11px] text-gray-600">離線穩定、免金鑰，專為皮克敏家族最佳化。</p>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 rounded-2xl border border-gray-200 bg-white cursor-pointer">
+              <input type="radio" name="aiSource" value="custom" onchange="toggleAiSource(this.value)" class="accent-leaf w-4 h-4">
+              <div>
+                <p class="text-sm font-bold text-ink">自訂模型 API</p>
+                <p class="text-[11px] text-gray-600">需平台提供安全金鑰存放處方可啟用。</p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Strict Security Warning for Custom API -->
+          <div id="customApiNotice" class="hidden bg-red-50 border border-red-200 text-red-900 rounded-2xl p-4 text-xs space-y-2 leading-relaxed">
+            <p class="font-black">⚠️ 此網頁環境無平台安全存放處</p>
+            <p>依照您的安全規則：<strong>金鑰只能放平台的安全存放處，不能出現在畫面、匯出檔和截圖</strong>。</p>
+            <p>由於目前這份純前端網頁沒有後端安全保險箱（Secret Vault），<strong>系統無法替您保存外部 API 金鑰</strong>。若串接失敗或未設定，將<strong>自動退回內建 AI</strong>。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- TAB 8: 原理與教學 (Principles & Data) -->
+      <!-- ===================================== -->
+      <section id="tab-guide" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-3 text-xs leading-relaxed text-gray-700">
+          <h2 class="text-base font-black text-leafDark">📘 原理與教學</h2>
+          <div>
+            <h3 class="font-bold text-ink mb-1">1. 這個 App 怎麼運作？</h3>
+            <p>本 App 為單一檔案純前端網頁應用，透過瀏覽器內建的 <code>localStorage</code> 保存您的打包勾選狀態與遊記，使用 HTML5 Canvas 繪製皮克敏明信片，並使用 Web Speech API 提供中文語音輸入。</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-ink mb-1">2. 限制與建議事項</h3>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>語音辨識建議使用 Chrome / Safari 最新版，且需授權麥克風。</li>
+              <li>「下一站」需在手機開啟 GPS 定位權限後點擊才會執行單次距離計算。</li>
+              <li>電動車電耗為依標準版（57.7 kWh）與冬季落山風環境估算，實際仍請以車機為準。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Security Boundaries -->
+        <div class="bg-red-50 border border-red-200 rounded-3xl p-4 space-y-1.5 text-xs text-red-900">
+          <h3 class="font-black text-sm">🛡️ 安全邊界（絕不儲存清單）</h3>
+          <p>為了保護全家人隱私，本 App <strong>絕對不會儲存</strong>以下資料：</p>
+          <ul class="list-disc pl-4 font-bold">
+            <li>護照號碼與身分證字號</li>
+            <li>訂位代號 / 訂單編號</li>
+            <li>信用卡號與銀行帳號</li>
+            <li>外部模型 API 金鑰</li>
+            <li>連續 GPS 位置軌跡與拍照翻譯之原始照片</li>
+          </ul>
+        </div>
+
+        <!-- Export / Import -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-3">
+          <h3 class="text-sm font-black text-leafDark">💾 資料匯出與匯入（JSON）</h3>
+          <p class="text-[11px] text-gray-600">僅匯出「打包清單勾選狀態、遊記與原話」，不包含任何敏感個資或金鑰。</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportAppData()" class="py-2.5 bg-leaf text-white font-bold rounded-xl text-xs shadow">📤 匯出備份 JSON</button>
+            <button onclick="document.getElementById('importFileInput').click()" class="py-2.5 bg-cream border border-gray-300 text-ink font-bold rounded-xl text-xs">📥 匯入備份 JSON</button>
+            <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importAppData(event)">
+          </div>
+        </div>
+
+        <!-- Rebuild Prompt -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-leafDark">🔁 重建提示詞（換 AI 也能重做）</h3>
+            <button onclick="copyRebuildPrompt()" class="text-xs font-bold text-leaf bg-leaf/10 px-2.5 py-1 rounded-lg">複製</button>
+          </div>
+          <textarea id="rebuildPromptText" readonly rows="5" class="w-full bg-cream border border-gray-200 rounded-xl p-2.5 text-[11px] text-gray-700">請幫我製作一個繁體中文、手機優先的單檔 HTML 旅遊 App「皮克敏家族南台灣＆花東慢遊」。成員：大麻(47男)、麻麻(44女)、小Y頭(8女)，小夥伴為紅、黃、藍皮克敏（附累了打氣按鈕）。路線為冬季3天2夜（台南古城、墾丁燈光、阿朗壹古道、花東縱谷），風格為 Option C（少走路、開車為主、小朋友不辣飲食）。必含 8 大功能：1. Day1 完整行程（每站標示為什麼排這裡與照顧到誰，Day2/3 保留擴充）2. 分類可勾選打包清單 3. 不存照片的拍照翻譯與家人飲食把關 4. 語音記遊記（預覽＋保留原話）與皮克敏明信片 Canvas 生成 5. 按下才詢問單次定位的「下一站」 6. LUXGEN n7 充電建議 7. AI 來源設定與無安全存放處提示 8. 原理教學、JSON 匯出匯入與安全邊界（不存護照、訂位代號、信用卡、金鑰）。</textarea>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Fixed Navigation Bar (Scrollable / Compact 8-Tab Grid) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur border-t border-gray-200 z-40 px-1 py-1.5 shadow-[0_-4px_15px_rgba(0,0,0,0.06)]">
+      <div class="grid grid-cols-4 gap-y-1 text-center">
+        <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn text-leaf font-bold py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">🗺️</span><span class="text-[10px] mt-0.5">行程</span>
+        </button>
+        <button onclick="switchTab('packing')" data-tab="packing" class="nav-btn text-gray-500 py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">🎒</span><span class="text-[10px] mt-0.5">打包清單</span>
+        </button>
+        <button onclick="switchTab('translate')" data-tab="translate" class="nav-btn text-gray-500 py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">📸</span><span class="text-[10px] mt-0.5">拍照翻譯</span>
+        </button>
+        <button onclick="switchTab('journal')" data-tab="journal" class="nav-btn text-gray-500 py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">🎙️</span><span class="text-[10px] mt-0.5">遊記明信片</span>
+        </button>
+        <button onclick="switchTab('nextstop')" data-tab="nextstop" class="nav-btn text-gray-500 py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">🧭</span><span class="text-[10px] mt-0.5">下一站</span>
+        </button>
+        <button onclick="switchTab('charging')" data-tab="charging" class="nav-btn text-gray-500 py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">⚡</span><span class="text-[10px] mt-0.5">充電建議</span>
+        </button>
+        <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn text-gray-500 py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">⚙️</span><span class="text-[10px] mt-0.5">設定</span>
+        </button>
+        <button onclick="switchTab('guide')" data-tab="guide" class="nav-btn text-gray-500 py-1 rounded-xl flex flex-col items-center">
+          <span class="text-base leading-none">📘</span><span class="text-[10px] mt-0.5">原理教學</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Custom Non-blocking Toast Message -->
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg animate-pop"></div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Day 1 Itinerary, Packing List, Charging Advice, Pikmin)
+    // =========================================================================
+    const DAY1_ITINERARY = [
+      {
+        period: '上午｜安平慢充與古蹟散步',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        stops: [
+          {
+            name: '港濱歷史公園（看除役軍機＆買早餐）',
+            time: '07:00 – 08:00',
+            why: '就在安億停車場旁邊，不用再移車就能輕鬆看大軍機、順便買熱呼呼的早餐。',
+            who: '小Y頭（最愛看軍機）＋ 大麻/麻麻（車宿後就近伸展）',
+            lat: 22.9908, lng: 120.1585
+          },
+          {
+            name: '安平免費慢充站（08:00–13:00）',
+            time: '08:00 – 13:00',
+            why: '一次停滿 5 小時邊玩邊充，省下等待快充的時間，讓 n7 電量穩穩補到南下安全線。',
+            who: '大麻（輕鬆控電免找樁，黃皮克敏強力推薦）',
+            lat: 22.9985, lng: 120.1602
+          },
+          {
+            name: '安平古堡旁邊池塘看烏龜',
+            time: '09:00 – 10:15',
+            why: '走路距離短、樹蔭多，在池塘邊慢慢數烏龜不趕行程，完全符合 Option C 輕鬆節奏。',
+            who: '小Y頭（看烏龜超開心）＋ 麻麻（古蹟拍照慢散步）',
+            lat: 23.0015, lng: 120.1606
+          },
+          {
+            name: '安平老街（林義豐冬瓜茶、白糖粿）',
+            time: '10:30 – 12:30',
+            why: '必喝古早味甜而不膩的林義豐冬瓜茶與軟Q白糖粿，完全不辣、小朋友最愛。',
+            who: '全家共享（小Y頭愛白糖粿、麻麻愛冬瓜茶）',
+            lat: 23.0005, lng: 120.1619
+          }
+        ]
+      },
+      {
+        period: '下午｜特色午餐、南下與落山風夕陽',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        stops: [
+          {
+            name: '丹丹漢堡安平店（內用或外帶野餐）',
+            time: '13:00 – 14:00',
+            why: '南部限定速食＋麵線糊/廣東粥選擇多，出餐快不用等，也能外帶到港濱公園野餐。',
+            who: '小Y頭（炸雞薯條＋玉米濃湯超合胃口）＋ 大麻（省時好吃）',
+            lat: 22.9971, lng: 120.1670
+          },
+          {
+            name: '潮州叮哥茶飲',
+            time: '15:10 – 15:30',
+            why: '南下中繼站下車伸展買杯特色飲料，讓開車的大麻提神、全家補充水分。',
+            who: '大麻（開車提神）＋ 麻麻/小Y頭（飲料小確幸）',
+            lat: 22.5501, lng: 120.5389
+          },
+          {
+            name: '185線沿山公路／屏鵝公路',
+            time: '15:30 – 16:40',
+            why: '視路況改走 185 線避開車潮，速限 50–70 km/h 其實更省電，沿途山景開闊超舒服。',
+            who: '大麻（好開不塞車又省電）',
+            lat: 22.3800, lng: 120.6000
+          },
+          {
+            name: '落山風藝術季看夕陽（車城海口港）',
+            time: '16:40 – 17:30',
+            why: '傍晚光線最柔和，免爬山就能在海邊看大型裝置藝術與絕美冬季夕陽。',
+            who: '麻麻（拍美照）＋ 小Y頭（看戶外大型藝術品）',
+            lat: 22.0913, lng: 120.7136
+          }
+        ]
+      },
+      {
+        period: '晚上｜採購、溫泉季燈光與民宿開鍋',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        stops: [
+          {
+            name: '全聯車城中山店採購',
+            time: '17:40 – 18:10',
+            why: '一次買齊晚餐火鍋料、青菜、飲料與小點心，價格實惠又好停車。',
+            who: '麻麻（採購家常配料）＋ 小Y頭（選愛吃的點心）',
+            lat: 22.0719, lng: 120.7145
+          },
+          {
+            name: '四重溪溫泉公園看燈光秀',
+            time: '18:30 – 19:20',
+            why: '冬季限定夢幻燈飾，步道平緩好走，晚上點燈氣氛滿分，還能順便泡泡溫泉腳。',
+            who: '全家共享（小Y頭看閃亮燈光秀最興奮）',
+            lat: 22.0931, lng: 120.7463
+          },
+          {
+            name: '大山羊肉爐外帶（搭配自備電熱爐）',
+            time: '19:30 – 19:50',
+            why: '外帶回民宿用自備電熱爐加熱，不用在外面吹冷風排隊，吃得暖呼呼又放鬆。',
+            who: '全家共享（不辣湯頭清甜、大麻麻麻暖身）',
+            lat: 22.0928, lng: 120.7480
+          },
+          {
+            name: '入住墾丁瑪雅之家',
+            time: '20:30 – 22:00',
+            why: '空間寬敞舒適，抵達後若電量低於 15% 剛好先靜置 1.5 小時做低電量學習邊吃晚餐。',
+            who: '全家共享（好好休息充電迎接 Day 2）',
+            lat: 21.9585, lng: 120.7932
+          }
+        ]
+      }
+    ];
+
+    const PACKING_TEMPLATE = [
+      {
+        title: '🧣 冬季保暖防風（落山風對策）',
+        items: ['防風保暖外套（大麻/麻麻/小Y頭）', '毛帽與圍巾（海口港風大必備）', '好換穿的薄長袖與保暖背心', '輕便發熱衣']
+      },
+      {
+        title: '⚡ 電動車與車宿裝備（LUXGEN n7）',
+        items: ['充電轉接頭（J1772 / 快充確認）', '充電 App 帳號與餘額確認', '全車專車遮陽簾（安億停車場車宿）', '車床充氣墊/睡袋/枕頭', '車窗防蚊紗網＋USB小風扇']
+      },
+      {
+        title: '🍲 餐飲加熱（大山羊肉爐專屬）',
+        items: ['電熱爐（出發前必檢查！）', '適用鍋具與湯勺', '長延長線', '保冷袋/保冷劑（裝全聯食材）', '碗筷、紙巾、濕紙巾與垃圾袋']
+      },
+      {
+        title: '👧 小Y頭與輕鬆慢遊用品',
+        items: ['好走的運動鞋', '野餐墊（港濱歷史公園野餐用）', '水壺與小零食', '常備藥品與健保卡', '防曬乳與墨鏡']
+      }
+    ];
+
+    const CHARGING_DATA = {
+      xihu: {
+        title: '彰化溪湖｜阿枝羊肉周邊快充站',
+        soc: '充至 82% ～ 85%',
+        power: '快充全功率（約 15–20 分鐘）',
+        note: '算上溪湖 ➔ 台南安平（約 135 km，耗電約 38–42%）＋ 夜間車宿露營模式（約 5–8%），充到 82–85% 即可拔槍，隔天 08:00 移車剛好穩守 30% 以上！'
+      },
+      anping: {
+        title: '台南安平｜免費慢充站 (08:00–13:00，最高 12kW)',
+        soc: '充至 70% ～ 75%（補進約 +35–45%）',
+        power: '建議調降至 4.5 ～ 5.8 kW（約 20A ～ 26A @ 220V）',
+        note: '停滿 5 小時並考量冬季恆春半島落山風逆風耗電，目標讓抵達墾丁瑪雅之家時剛好剩下約 15%。若無法手動降功率，請在車機/App 將充電上限設在 70–75%。'
+      },
+      maya: {
+        title: '墾丁｜瑪雅之家（抵達低電量檢查）',
+        soc: '抵達時檢查是否 < 15%',
+        power: '若 < 15%：先靜置 1.5 小時再開始慢充',
+        note: '若抵達時電量低於 15%，先不要插槍！讓磷酸鐵鋰（LFP）電池完成 1.5 小時低電量校正學習，期間正好用電熱爐煮羊肉爐吃晚餐，吃完再開始充電。'
+      }
+    };
+
+    const PIKMIN_CHEERS = [
+      {
+        name: '紅皮克敏',
+        color: '#E63946',
+        svg: `<svg class="w-14 h-14" viewBox="0 0 32 32"><path d="M16 9 C16 4, 21 2, 23 5 C20 7, 17 7, 16 9" fill="#90BE6D"/><line x1="16" y1="12" x2="16" y2="7" stroke="#2D6A4F" stroke-width="2"/><ellipse cx="16" cy="20" rx="8" ry="9" fill="#E63946"/><polygon points="16,20 26,23 16,25" fill="#C1121F"/><circle cx="13" cy="17" r="2" fill="white"/><circle cx="13" cy="17" r="1" fill="#111"/><circle cx="19" cy="17" r="2" fill="white"/><circle cx="19" cy="17" r="1" fill="#111"/></svg>`,
+        quotes: [
+          '大麻開車辛苦了！再撐一下下，待會就有熱呼呼的羊肉爐等著我們囉！',
+          '小Y頭加油！妳今天走得超棒的，下一站還有超酷的風景在等妳喔！',
+          '麻麻最棒了！慢慢逛、慢慢拍，全家在一起就是最幸福的旅行！'
+        ]
+      },
+      {
+        name: '黃皮克敏',
+        color: '#FFB703',
+        svg: `<svg class="w-14 h-14" viewBox="0 0 32 32"><path d="M16 9 C16 4, 21 2, 23 5 C20 7, 17 7, 16 9" fill="#90BE6D"/><line x1="16" y1="12" x2="16" y2="7" stroke="#2D6A4F" stroke-width="2"/><ellipse cx="8" cy="18" rx="3" ry="5" fill="#FFB703" transform="rotate(-25 8 18)"/><ellipse cx="24" cy="18" rx="3" ry="5" fill="#FFB703" transform="rotate(25 24 18)"/><ellipse cx="16" cy="20" rx="8" ry="9" fill="#FFB703"/><circle cx="13" cy="17" r="2" fill="white"/><circle cx="13" cy="17" r="1" fill="#111"/><circle cx="19" cy="17" r="2" fill="white"/><circle cx="19" cy="17" r="1" fill="#111"/></svg>`,
+        quotes: [
+          '電力滿滿！LUXGEN n7 電量一切在掌控中，大麻可以安心享受海風～',
+          '叮叮！黃皮克敏幫大家充飽能量，現在去買杯叮哥茶飲剛剛好！',
+          '別忘了看看「充電建議」頁面，我們已經算好最省時的功率囉！'
+        ]
+      },
+      {
+        name: '藍皮克敏',
+        color: '#457B9D',
+        svg: `<svg class="w-14 h-14" viewBox="0 0 32 32"><path d="M16 9 C16 4, 21 2, 23 5 C20 7, 17 7, 16 9" fill="#90BE6D"/><line x1="16" y1="12" x2="16" y2="7" stroke="#2D6A4F" stroke-width="2"/><ellipse cx="16" cy="20" rx="8" ry="9" fill="#457B9D"/><path d="M13 24 Q16 27 19 24" stroke="#1D3557" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="13" cy="17" r="2" fill="white"/><circle cx="13" cy="17" r="1" fill="#111"/><circle cx="19" cy="17" r="2" fill="white"/><circle cx="19" cy="17" r="1" fill="#111"/></svg>`,
+        quotes: [
+          '海邊落山風變強了，記得把防風外套的拉鍊拉起來，才不會感冒喔！',
+          '喝口水休息五分鐘吧，Option C 慢遊的意思就是「絕不趕行程」！',
+          '小Y頭有把水壺拿好嗎？補充水分才能繼續收集今天的皮克敏明信片喔！'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. NAVIGATION & UI HELPERS
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.remove('text-gray-500');
+          btn.classList.add('text-leaf', 'font-bold', 'bg-leaf/10');
+        } else {
+          btn.classList.add('text-gray-500');
+          btn.classList.remove('text-leaf', 'font-bold', 'bg-leaf/10');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDay(dayNum) {
+      [1, 2, 3].forEach(d => {
+        document.getElementById('dayContent-' + d).classList.toggle('hidden', d !== dayNum);
+        const btn = document.getElementById('dayBtn-' + d);
+        if (d === dayNum) {
+          btn.className = 'day-btn px-4 py-2 rounded-2xl text-sm font-bold bg-leaf text-white shadow shrink-0';
+        } else {
+          btn.className = 'day-btn px-4 py-2 rounded-2xl text-sm font-bold bg-white text-gray-600 border border-gray-200 shrink-0';
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    // Pikmin Cheer Modal
+    function triggerPikminCheer() {
+      const p = PIKMIN_CHEERS[Math.floor(Math.random() * PIKMIN_CHEERS.length)];
+      const q = p.quotes[Math.floor(Math.random() * p.quotes.length)];
+      document.getElementById('cheerAvatar').innerHTML = p.svg;
+      const nameEl = document.getElementById('cheerName');
+      nameEl.textContent = p.name + ' 幫你們打氣！';
+      nameEl.style.color = p.color;
+      document.getElementById('cheerText').textContent = q;
+      document.getElementById('cheerModal').classList.remove('hidden');
+    }
+    function closeCheerModal() {
+      document.getElementById('cheerModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 3. FEATURE 1: RENDER DAY 1 ITINERARY & PLACEHOLDER DRAFTS
+    // =========================================================================
+    function renderDay1() {
+      const container = document.getElementById('dayContent-1');
+      container.innerHTML = DAY1_ITINERARY.map(section => `
+        <div class="space-y-2.5">
+          <div class="inline-block ${section.badgeColor} text-xs font-black px-3 py-1 rounded-full">${section.period}</div>
+          ${section.stops.map((stop, idx) => `
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-black text-ink">${idx + 1}. ${stop.name}</h3>
+                <span class="text-[10px] font-bold bg-cream text-gray-600 px-2 py-0.5 rounded-full shrink-0">${stop.time}</span>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed"><span class="font-bold text-leaf">為什麼排這裡：</span>${stop.why}</p>
+              <p class="text-[11px] text-gray-600 bg-cream rounded-xl px-2.5 py-1.5"><span class="font-bold text-sunshine">照顧到誰：</span>${stop.who}</p>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function generatePlaceholderDay(day) {
+      const target = document.getElementById('generatedDay' + day);
+      if (day === 2) {
+        target.innerHTML = `
+          <div class="bg-cream p-3 rounded-2xl text-xs space-y-1.5 border border-gray-200">
+            <p class="font-bold text-leafDark">上午｜旭海觀音鼻（阿朗壹古道南端體驗段）</p>
+            <p class="text-gray-600">為什麼排這裡：免走全程 4-5 小時，挑平緩海邊卵石段輕鬆走，照顧到小Y頭體力。</p>
+            <p class="font-bold text-leafDark pt-1">下午｜旭海草原 ➔ 南迴驛大武之心休息站</p>
+            <p class="text-gray-600">為什麼排這裡：開車看太平洋海景，補充飲料與充電。</p>
+          </div>`;
+      } else {
+        target.innerHTML = `
+          <div class="bg-cream p-3 rounded-2xl text-xs space-y-1.5 border border-gray-200">
+            <p class="font-bold text-leafDark">上午｜伯朗大道電動四輪車漫遊</p>
+            <p class="text-gray-600">為什麼排這裡：完全不用走長路，全家一起吹風看稻田山景！</p>
+            <p class="font-bold text-leafDark pt-1">下午｜瑞穗牧場餵牛吃鮮奶饅頭</p>
+            <p class="text-gray-600">為什麼排這裡：小Y頭最愛近距離看乳牛，乳製品溫和不辣。</p>
+          </div>`;
+      }
+      showToast('已產生 Day ' + day + ' 輕鬆草案！');
+    }
+
+    // =========================================================================
+    // 4. FEATURE 2: PACKING LIST WITH LOCALSTORAGE
+    // =========================================================================
+    function getPackingState() {
+      try {
+        return JSON.parse(localStorage.getItem('pikmin_packing_v1') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function savePackingState(state) {
+      localStorage.setItem('pikmin_packing_v1', JSON.stringify(state));
+    }
+
+    function renderPackingList() {
+      const state = getPackingState();
+      const container = document.getElementById('packingCategories');
+      let total = 0, checked = 0;
+
+      container.innerHTML = PACKING_TEMPLATE.map((cat, cIdx) => {
+        const itemsHtml = cat.items.map((item, iIdx) => {
+          const id = `${cIdx}_${iIdx}`;
+          total++;
+          const isChecked = !!state[id];
+          if (isChecked) checked++;
+          return `
+            <label class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-cream cursor-pointer transition">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="togglePackingItem('${id}')"
+                class="w-5 h-5 accent-leaf rounded shrink-0">
+              <span class="text-xs font-medium ${isChecked ? 'line-through text-gray-400' : 'text-ink'}">${item}</span>
+            </label>`;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-gray-100 space-y-1">
+            <h3 class="text-xs font-black text-leafDark pb-1 border-b border-gray-100">${cat.title}</h3>
+            ${itemsHtml}
+          </div>`;
+      }).join('');
+
+      document.getElementById('packingProgressText').textContent = `${checked} / ${total} 完成`;
+      document.getElementById('packingProgressBar').style.width = total ? Math.round((checked / total) * 100) + '%' : '0%';
+    }
+
+    function togglePackingItem(id) {
+      const state = getPackingState();
+      state[id] = !state[id];
+      savePackingState(state);
+      renderPackingList();
+    }
+
+    function resetPackingList() {
+      savePackingState({});
+      renderPackingList();
+      showToast('已重置所有勾選狀態');
+    }
+
+    // =========================================================================
+    // 5. FEATURE 3: PHOTO TRANSLATE (PRIVACY-FIRST, NO SAVING)
+    // =========================================================================
+    function handlePhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById('photoPreviewImg').src = url;
+      document.getElementById('photoPreviewBox').classList.remove('hidden');
+      runDemoTranslation(true);
+    }
+
+    function clearPhotoPreview() {
+      const img = document.getElementById('photoPreviewImg');
+      if (img.src) URL.revokeObjectURL(img.src);
+      img.src = '';
+      document.getElementById('photoPreviewBox').classList.add('hidden');
+      document.getElementById('photoInput').value = '';
+      document.getElementById('translateResult').innerHTML = '';
+    }
+
+    function runDemoTranslation(fromUpload = false) {
+      document.getElementById('translateLoading').classList.remove('hidden');
+      document.getElementById('translateResult').innerHTML = '';
+
+      setTimeout(() => {
+        document.getElementById('translateLoading').classList.add('hidden');
+        const note = fromUpload
+          ? `<div class="text-[11px] bg-blue-50 text-blue-800 p-2 rounded-xl">ℹ️ 目前使用「內建 AI 模擬辨識」，照片僅於記憶體暫存預覽，<strong>不會保存或上傳</strong>。</div>`
+          : '';
+        document.getElementById('translateResult').innerHTML = `
+          ${note}
+          <div class="bg-cream rounded-2xl p-3 border border-gray-200 space-y-2 text-xs">
+            <div class="flex justify-between font-bold text-ink"><span>古早味白糖粿</span><span class="text-emerald-700">✅ 全家適合</span></div>
+            <p class="text-gray-600">說明：外酥內軟的傳統糯米甜食，裹上花生或芝麻糖粉。</p>
+            <p class="text-[11px] text-amber-800">⚠️ 家人提醒：不辣、偏軟，小Y頭（8歲）非常適合；請留意花生粉過敏與否（目前無特殊過敏紀錄）。</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-3 border border-gray-200 space-y-2 text-xs">
+            <div class="flex justify-between font-bold text-ink"><span>招牌當歸羊肉爐</span><span class="text-amber-700">⚠️ 稍加留意</span></div>
+            <p class="text-gray-600">說明：中藥湯頭慢燉帶皮或帶骨羊肉，冬季暖身首選。</p>
+            <p class="text-[11px] text-amber-800">⚠️ 家人提醒：肉類為羊肉；是否加米酒或辣豆瓣沾醬「<strong>不確定，請問店員</strong>」。建議將辣醬分開裝方便小Y頭享用。</p>
+          </div>`;
+      }, 900);
+    }
+
+    // =========================================================================
+    // 6. FEATURE 4: VOICE TRAVELOGUE & POSTCARD CANVAS
+    // =========================================================================
+    let recognition = null;
+    let isRecording = false;
+
+    function toggleSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('此瀏覽器不支援語音輸入，請直接打字！');
+        return;
+      }
+      if (!recognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = 'zh-TW';
+        recognition.interimResults = false;
+        recognition.onresult = (event) => {
+          const text = event.results[0][0].transcript;
+          const box = document.getElementById('rawSpeechInput');
+          box.value = (box.value ? box.value + ' ' : '') + text;
+          document.getElementById('recordStatus').textContent = '✅ 已轉換為文字！';
+        };
+        recognition.onerror = () => {
+          document.getElementById('recordStatus').textContent = '⚠️ 語音辨識未成功，可改用文字輸入。';
+          stopRecordUI();
+        };
+        recognition.onend = stopRecordUI;
+      }
+
+      if (!isRecording) {
+        isRecording = true;
+        recognition.start();
+        document.getElementById('recordBtn').classList.add('pulse-ring');
+        document.getElementById('recordBtnLabel').textContent = '錄音中...';
+        document.getElementById('recordStatus').textContent = '正在聆聽中（說完再點一次停止）';
+      } else {
+        recognition.stop();
+        stopRecordUI();
+      }
+    }
+
+    function stopRecordUI() {
+      isRecording = false;
+      document.getElementById('recordBtn').classList.remove('pulse-ring');
+      document.getElementById('recordBtnLabel').textContent = '點擊開講';
+    }
+
+    function polishJournal() {
+      const raw = document.getElementById('rawSpeechInput').value.trim();
+      if (!raw) {
+        showToast('請先用講的或輸入一些旅遊回憶喔！');
+        return;
+      }
+      const polished = `【皮克敏家族慢遊小記】\n今天大麻、麻麻和小Y頭一起度過了超放鬆的一天！\n${raw}\n\n紅皮克敏說今天大家笑容滿分，黃皮克敏確認 n7 電量穩穩的，藍皮克敏也提醒大家睡前記得蓋好被子、多喝水喔！`;
+      document.getElementById('previewPolished').textContent = polished;
+      document.getElementById('previewOriginal').textContent = raw;
+      document.getElementById('journalPreview').classList.remove('hidden');
+    }
+
+    function saveJournalEntry() {
+      const polished = document.getElementById('previewPolished').textContent;
+      const original = document.getElementById('previewOriginal').textContent;
+      const list = JSON.parse(localStorage.getItem('pikmin_journals_v1') || '[]');
+      list.unshift({ date: new Date().toLocaleDateString('zh-TW'), polished, original });
+      localStorage.setItem('pikmin_journals_v1', JSON.stringify(list));
+      document.getElementById('journalPreview').classList.add('hidden');
+      document.getElementById('rawSpeechInput').value = '';
+      renderSavedJournals();
+      showToast('💾 已儲存今日遊記與原話！');
+    }
+
+    function renderSavedJournals() {
+      const list = JSON.parse(localStorage.getItem('pikmin_journals_v1') || '[]');
+      const box = document.getElementById('savedJournalsBox');
+      if (!list.length) { box.innerHTML = ''; return; }
+      box.innerHTML = `<h3 class="text-xs font-black text-leafDark px-1">📚 已儲存的遊記（${list.length}）</h3>` +
+        list.map(j => `
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 text-xs space-y-1.5">
+            <p class="text-[10px] font-bold text-gray-400">${j.date}</p>
+            <p class="text-gray-800 whitespace-pre-line leading-relaxed">${j.polished}</p>
+            <p class="text-[11px] text-gray-500 border-t border-gray-100 pt-1 italic">原話：${j.original}</p>
+          </div>
+        `).join('');
+    }
+
+    // Illustrated Postcard Canvas Generator
+    function generatePostcard() {
+      const scene = document.getElementById('postcardSceneSelect').value;
+      const canvas = document.getElementById('postcardCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Sky & background palettes
+      const themes = {
+        anping: { skyTop: '#8ECAE6', skyBot: '#FAF8F5', ground: '#90BE6D', title: '台南安平古堡＆池塘烏龜' },
+        sunset: { skyTop: '#F4A261', skyBot: '#E76F51', ground: '#264653', title: '車城落山風藝術季夕陽' },
+        sichongxi: { skyTop: '#1D3557', skyBot: '#457B9D', ground: '#2B2D42', title: '四重溪溫泉季燈光秀' },
+        alangyi: { skyTop: '#48CAE4', skyBot: '#CAF0F8', ground: '#E9C46A', title: '阿朗壹古道海岸線' },
+        huadong: { skyTop: '#90E0EF', skyBot: '#FAF8F5', ground: '#8AB17D', title: '花東縱谷稻浪與山景' }
+      };
+      const t = themes[scene];
+
+      const grad = ctx.createLinearGradient(0, 0, 0, 320);
+      grad.addColorStop(0, t.skyTop);
+      grad.addColorStop(1, t.skyBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 600, 400);
+
+      // Sun / Moon
+      ctx.fillStyle = scene === 'sichongxi' ? '#FFE66D' : '#FFF3B0';
+      ctx.beginPath();
+      ctx.arc(470, 95, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ground
+      ctx.fillStyle = t.ground;
+      ctx.fillRect(0, 290, 600, 110);
+
+      // Draw simple scenic silhouettes
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath();
+      ctx.moveTo(0, 290); ctx.lineTo(140, 210); ctx.lineTo(290, 290); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(220, 290); ctx.lineTo(390, 195); ctx.lineTo(600, 290); ctx.fill();
+
+      // Helper to draw cute Pikmin on Canvas
+      const drawPikmin = (x, y, bodyColor, type) => {
+        // Stem & leaf
+        ctx.strokeStyle = '#2D6A4F'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x, y - 62); ctx.stroke();
+        ctx.fillStyle = '#90BE6D';
+        ctx.beginPath(); ctx.ellipse(x + 12, y - 62, 13, 6, -0.4, 0, Math.PI * 2); ctx.fill();
+        // Body
+        ctx.fillStyle = bodyColor;
+        ctx.beginPath(); ctx.ellipse(x, y, 24, 30, 0, 0, Math.PI * 2); ctx.fill();
+        // Eyes
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(x - 8, y - 8, 6, 0, Math.PI * 2); ctx.arc(x + 8, y - 8, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#111111';
+        ctx.beginPath(); ctx.arc(x - 8, y - 8, 3, 0, Math.PI * 2); ctx.arc(x + 8, y - 8, 3, 0, Math.PI * 2); ctx.fill();
+        if (type === 'red') {
+          ctx.fillStyle = '#C1121F';
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 18, y + 6); ctx.lineTo(x, y + 10); ctx.fill();
+        }
+      };
+
+      // Three Pikmin standing in front
+      drawPikmin(200, 300, '#E63946', 'red');
+      drawPikmin(300, 295, '#FFB703', 'yellow');
+      drawPikmin(400, 300, '#457B9D', 'blue');
+
+      // White postcard frame & typography
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 14;
+      ctx.strokeRect(7, 7, 586, 386);
+
+      ctx.fillStyle = scene === 'sichongxi' ? '#FFFFFF' : '#2B2D42';
+      ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+      ctx.fillText(t.title, 34, 58);
+      ctx.font = '16px "Noto Sans TC", sans-serif';
+      ctx.fillText(`皮克敏家族慢遊｜大麻・麻麻・小Y頭  (${new Date().toLocaleDateString('zh-TW')})`, 34, 88);
+
+      document.getElementById('downloadPostcardBtn').classList.remove('hidden');
+      showToast('🎨 今日明信片繪製完成！');
+    }
+
+    function downloadPostcard() {
+      const canvas = document.getElementById('postcardCanvas');
+      const link = document.createElement('a');
+      link.download = 'pikmin_family_postcard.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // =========================================================================
+    // 7. FEATURE 5: NEXT STOP (ON-DEMAND GEOLOCATION, NO TRACKING)
+    // =========================================================================
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function findNearestStop() {
+      const status = document.getElementById('nextStopStatus');
+      if (!navigator.geolocation) {
+        status.textContent = '此裝置不支援定位功能。';
+        return;
+      }
+      status.textContent = '正在取得單次定位中...（不會儲存位置軌跡）';
+      navigator.geolocation.getCurrentPosition(pos => {
+        const { latitude, longitude } = pos.coords;
+        const allStops = DAY1_ITINERARY.flatMap(s => s.stops);
+        let nearest = allStops[0], minDist = Infinity;
+        allStops.forEach(stop => {
+          const d = haversineKm(latitude, longitude, stop.lat, stop.lng);
+          if (d < minDist) { minDist = d; nearest = stop; }
+        });
+        status.textContent = '';
+        document.getElementById('nsName').textContent = nearest.name;
+        document.getElementById('nsDistance').textContent = minDist < 1
+          ? `直線距離約 ${Math.round(minDist * 1000)} 公尺`
+          : `直線距離約 ${minDist.toFixed(1)} 公里`;
+        document.getElementById('nsWhy').textContent = nearest.why;
+        document.getElementById('nsMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nearest.name)}`;
+        document.getElementById('nextStopCard').classList.remove('hidden');
+      }, () => {
+        status.textContent = '⚠️ 未取得定位權限，請在瀏覽器設定允許後再試一次。';
+      });
+    }
+
+    // =========================================================================
+    // 8. FEATURE 6: EV CHARGING ADVISOR
+    // =========================================================================
+    function updateChargingAdvice() {
+      const key = document.getElementById('chargingStopSelect').value;
+      const d = CHARGING_DATA[key];
+      document.getElementById('chargingAdviceBox').innerHTML = `
+        <h3 class="text-sm font-black text-amber-950">${d.title}</h3>
+        <div class="grid grid-cols-1 gap-2">
+          <div class="bg-white rounded-xl p-3 border border-amber-200">
+            <p class="text-[11px] text-gray-500 font-bold">建議充電目標 % 數</p>
+            <p class="text-base font-black text-leaf">${d.soc}</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-amber-200">
+            <p class="text-[11px] text-gray-500 font-bold">建議功率 / 電流設定</p>
+            <p class="text-base font-black text-pikminBlue">${d.power}</p>
+          </div>
+        </div>
+        <p class="text-xs text-amber-900 leading-relaxed">${d.note}</p>
+      `;
+    }
+
+    // =========================================================================
+    // 9. FEATURE 7 & 8: SETTINGS, EXPORT/IMPORT & COPY PROMPT
+    // =========================================================================
+    function toggleAiSource(val) {
+      document.getElementById('customApiNotice').classList.toggle('hidden', val !== 'custom');
+    }
+
+    function exportAppData() {
+      const payload = {
+        app: '皮克敏家族南台灣＆花東慢遊',
+        exportedAt: new Date().toISOString(),
+        packingState: getPackingState(),
+        journals: JSON.parse(localStorage.getItem('pikmin_journals_v1') || '[]')
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pikmin_family_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📤 已匯出 JSON 備份（不含金鑰與個資）');
+    }
+
+    function importAppData(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.packingState) savePackingState(data.packingState);
+          if (Array.isArray(data.journals)) localStorage.setItem('pikmin_journals_v1', JSON.stringify(data.journals));
+          renderPackingList();
+          renderSavedJournals();
+          showToast('📥 備份匯入成功！');
+        } catch {
+          showToast('⚠️ 檔案格式不正確，匯入失敗');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyRebuildPrompt() {
+      const el = document.getElementById('rebuildPromptText');
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('已複製重建提示詞！');
+      } catch {
+        showToast('請長按文字手動複製');
+      }
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDay1();
+      renderPackingList();
+      renderSavedJournals();
+      updateChargingAdvice();
+      generatePostcard();
+    });
+  </script>
+</body>
+</html>
